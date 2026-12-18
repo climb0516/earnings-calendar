@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-17T11:04:24+08:00",
- "today_et": "2026-12-16",
+ "updated": "2026-12-18T09:58:26+08:00",
+ "today_et": "2026-12-17",
  "watchlist": {
   "AAPL": "Mag 7",
   "MSFT": "Mag 7",
@@ -28,8 +28,8 @@
   {
    "id": "nasdaq",
    "name": "Nasdaq 财报日历",
-   "ok": true,
-   "error": "",
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out",
    "count": 22,
    "updated": "2026-12-17T11:04:24+08:00"
   },
@@ -39,7 +39,7 @@
    "ok": true,
    "error": "",
    "count": 57,
-   "updated": "2026-12-17T11:04:24+08:00"
+   "updated": "2026-12-18T09:58:26+08:00"
   },
   {
    "id": "bea",
@@ -47,7 +47,7 @@
    "ok": true,
    "error": "",
    "count": 2,
-   "updated": "2026-12-17T11:04:24+08:00"
+   "updated": "2026-12-18T09:58:26+08:00"
   },
   {
    "id": "week",
@@ -55,190 +55,10 @@
    "ok": true,
    "error": "",
    "count": 35,
-   "updated": "2026-12-17T11:04:24+08:00"
+   "updated": "2026-12-18T09:58:26+08:00"
   }
  ],
  "earnings": [
-  {
-   "date": "2026-11-16",
-   "symbol": "TCOM",
-   "name": "Trip.com Group Limited",
-   "time": "tbd",
-   "mcap": 27442552800.0,
-   "eps_fc": "$1.07",
-   "eps_ly": "$3.76",
-   "ests": "2",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-16",
-   "symbol": "BIDU",
-   "name": "Baidu, Inc.",
-   "time": "bmo",
-   "mcap": 26587342800.0,
-   "eps_fc": "$0.57",
-   "eps_ly": "$1.23",
-   "ests": "2",
-   "fq": "Sep/2026",
-   "watch": "中概"
-  },
-  {
-   "date": "2026-11-16",
-   "symbol": "TSN",
-   "name": "Tyson Foods, Inc.",
-   "time": "bmo",
-   "mcap": 20692965400.0,
-   "eps_fc": "$0.65",
-   "eps_ly": "$1.15",
-   "ests": "4",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-16",
-   "symbol": "BEKE",
-   "name": "KE Holdings Inc",
-   "time": "bmo",
-   "mcap": 20178939900.0,
-   "eps_fc": "$0.20",
-   "eps_ly": "$0.10",
-   "ests": "2",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-16",
-   "symbol": "HTHT",
-   "name": "H World Group Limited",
-   "time": "bmo",
-   "mcap": 15496125400.0,
-   "eps_fc": "$0.75",
-   "eps_ly": "$0.63",
-   "ests": "1",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-16",
-   "symbol": "ARMK",
-   "name": "Aramark",
-   "time": "bmo",
-   "mcap": 14219934700.0,
-   "eps_fc": "$0.75",
-   "eps_ly": "$0.64",
-   "ests": "5",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-16",
-   "symbol": "ACM",
-   "name": "AECOM",
-   "time": "amc",
-   "mcap": 9073097700.0,
-   "eps_fc": "$1.59",
-   "eps_ly": "$1.36",
-   "ests": "3",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-16",
-   "symbol": "XPEV",
-   "name": "XPeng Inc.",
-   "time": "bmo",
-   "mcap": 8977117200.0,
-   "eps_fc": "",
-   "eps_ly": "($0.06)",
-   "ests": "N/A",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-16",
-   "symbol": "XP",
-   "name": "XP Inc.",
-   "time": "amc",
-   "mcap": 8028652000.0,
-   "eps_fc": "$0.53",
-   "eps_ly": "$0.45",
-   "ests": "3",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-16",
-   "symbol": "POWL",
-   "name": "Powell Industries, Inc.",
-   "time": "amc",
-   "mcap": 5199655400.0,
-   "eps_fc": "$1.52",
-   "eps_ly": "$1.41",
-   "ests": "3",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-16",
-   "symbol": "TEO",
-   "name": "Telecom Argentina Stet - France Telecom S.A.",
-   "time": "tbd",
-   "mcap": 4552896500.0,
-   "eps_fc": "$0.32",
-   "eps_ly": "($0.36)",
-   "ests": "2",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-16",
-   "symbol": "BRC",
-   "name": "Brady Corporation",
-   "time": "tbd",
-   "mcap": 3879034110.0,
-   "eps_fc": "",
-   "eps_ly": "$1.21",
-   "ests": "N/A",
-   "fq": "Oct/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-16",
-   "symbol": "PAGS",
-   "name": "PagSeguro Digital Ltd.",
-   "time": "amc",
-   "mcap": 2319608060.0,
-   "eps_fc": "$0.41",
-   "eps_ly": "$0.36",
-   "ests": "4",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-16",
-   "symbol": "INFQ",
-   "name": "Infleqtion, Inc.",
-   "time": "amc",
-   "mcap": 1911027840.0,
-   "eps_fc": "($0.05)",
-   "eps_ly": "N/A",
-   "ests": "1",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-16",
-   "symbol": "OMER",
-   "name": "Omeros Corporation",
-   "time": "amc",
-   "mcap": 1266071680.0,
-   "eps_fc": "($0.05)",
-   "eps_ly": "($0.19)",
-   "ests": "1",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
   {
    "date": "2026-11-17",
    "symbol": "NVDA",
@@ -3313,102 +3133,6 @@
   }
  ],
  "macro": [
-  {
-   "kind": "week",
-   "country": "CAD",
-   "impact": "High",
-   "title": "CPI m/m",
-   "title_en": "CPI m/m",
-   "time": "2026-11-16T21:30+08:00",
-   "date": "2026-11-16",
-   "forecast": "0.3%",
-   "previous": "0.1%",
-   "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "week",
-   "country": "CAD",
-   "impact": "High",
-   "title": "Median CPI y/y",
-   "title_en": "Median CPI y/y",
-   "time": "2026-11-16T21:30+08:00",
-   "date": "2026-11-16",
-   "forecast": "2.0%",
-   "previous": "1.9%",
-   "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "week",
-   "country": "CAD",
-   "impact": "High",
-   "title": "Trimmed CPI y/y",
-   "title_en": "Trimmed CPI y/y",
-   "time": "2026-11-16T21:30+08:00",
-   "date": "2026-11-16",
-   "forecast": "1.9%",
-   "previous": "1.8%",
-   "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "week",
-   "country": "CAD",
-   "impact": "Medium",
-   "title": "Common CPI y/y",
-   "title_en": "Common CPI y/y",
-   "time": "2026-11-16T21:30+08:00",
-   "date": "2026-11-16",
-   "forecast": "2.5%",
-   "previous": "2.4%",
-   "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "week",
-   "country": "USD",
-   "impact": "High",
-   "title": "Fed Chairman Warsh Speaks",
-   "title_en": "Fed Chairman Warsh Speaks",
-   "time": "2026-11-17T01:00+08:00",
-   "date": "2026-11-16",
-   "forecast": "",
-   "previous": "",
-   "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "week",
-   "country": "AUD",
-   "impact": "High",
-   "title": "RBA Gov Bullock Speaks",
-   "title_en": "RBA Gov Bullock Speaks",
-   "time": "2026-11-17T06:50+08:00",
-   "date": "2026-11-16",
-   "forecast": "",
-   "previous": "",
-   "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "week",
-   "country": "NZD",
-   "impact": "Medium",
-   "title": "RBNZ Gov Breman Speaks",
-   "title_en": "RBNZ Gov Breman Speaks",
-   "time": "2026-11-17T08:00+08:00",
-   "date": "2026-11-16",
-   "forecast": "",
-   "previous": "",
-   "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "week",
-   "country": "NZD",
-   "impact": "High",
-   "title": "Inflation Expectations q/q",
-   "title_en": "Inflation Expectations q/q",
-   "time": "2026-11-17T10:00+08:00",
-   "date": "2026-11-16",
-   "forecast": "",
-   "previous": "2.34%",
-   "url": "https://www.forexfactory.com/calendar"
-  },
   {
    "kind": "week",
    "country": "GBP",
