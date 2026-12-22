@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-21T09:52:41+08:00",
- "today_et": "2026-12-20",
+ "updated": "2026-12-22T11:42:43+08:00",
+ "today_et": "2026-12-21",
  "watchlist": {
   "AAPL": "Mag 7",
   "MSFT": "Mag 7",
@@ -39,7 +39,7 @@
    "ok": true,
    "error": "",
    "count": 57,
-   "updated": "2026-12-21T09:52:41+08:00"
+   "updated": "2026-12-22T11:42:43+08:00"
   },
   {
    "id": "bea",
@@ -47,7 +47,7 @@
    "ok": true,
    "error": "",
    "count": 2,
-   "updated": "2026-12-21T09:52:41+08:00"
+   "updated": "2026-12-22T11:42:43+08:00"
   },
   {
    "id": "week",
@@ -55,58 +55,10 @@
    "ok": true,
    "error": "",
    "count": 7,
-   "updated": "2026-12-21T09:52:41+08:00"
+   "updated": "2026-12-22T11:42:43+08:00"
   }
  ],
  "earnings": [
-  {
-   "date": "2026-11-20",
-   "symbol": "BJ",
-   "name": "BJ's Wholesale Club Holdings, Inc.",
-   "time": "bmo",
-   "mcap": 13989352400.0,
-   "eps_fc": "$1.24",
-   "eps_ly": "$1.16",
-   "ests": "11",
-   "fq": "Oct/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-20",
-   "symbol": "MOG.A",
-   "name": "Moog Inc.",
-   "time": "bmo",
-   "mcap": 10390360100.0,
-   "eps_fc": "$2.70",
-   "eps_ly": "$2.56",
-   "ests": "4",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-20",
-   "symbol": "KT",
-   "name": "KT Corporation",
-   "time": "tbd",
-   "mcap": 8139369500.0,
-   "eps_fc": "",
-   "eps_ly": "$0.59",
-   "ests": "N/A",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-20",
-   "symbol": "WRD",
-   "name": "WeRide Inc.",
-   "time": "bmo",
-   "mcap": 1094612350.0,
-   "eps_fc": "",
-   "eps_ly": "($0.15)",
-   "ests": "N/A",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
   {
    "date": "2026-11-23",
    "symbol": "HPE",
@@ -2247,66 +2199,6 @@
  "macro": [
   {
    "kind": "week",
-   "country": "GBP",
-   "impact": "Medium",
-   "title": "Retail Sales m/m",
-   "title_en": "Retail Sales m/m",
-   "time": "2026-11-20T15:00+08:00",
-   "date": "2026-11-20",
-   "forecast": "0.0%",
-   "previous": "-0.4%",
-   "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "week",
-   "country": "EUR",
-   "impact": "Medium",
-   "title": "ECB President Lagarde Speaks",
-   "title_en": "ECB President Lagarde Speaks",
-   "time": "2026-11-20T16:15+08:00",
-   "date": "2026-11-20",
-   "forecast": "",
-   "previous": "",
-   "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "week",
-   "country": "USD",
-   "impact": "Medium",
-   "title": "密歇根消费者信心终值",
-   "title_en": "Revised UoM Consumer Sentiment",
-   "time": "2026-11-20T23:00+08:00",
-   "date": "2026-11-20",
-   "forecast": "51.7",
-   "previous": "51.0",
-   "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "week",
-   "country": "USD",
-   "impact": "Medium",
-   "title": "密歇根通胀预期终值",
-   "title_en": "Revised UoM Inflation Expectations",
-   "time": "2026-11-20T23:00+08:00",
-   "date": "2026-11-20",
-   "forecast": "",
-   "previous": "4.3%",
-   "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "week",
-   "country": "USD",
-   "impact": "Medium",
-   "title": "President Trump Speaks",
-   "title_en": "President Trump Speaks",
-   "time": "2026-11-21T01:00+08:00",
-   "date": "2026-11-20",
-   "forecast": "",
-   "previous": "",
-   "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "week",
    "country": "EUR",
    "impact": "Medium",
    "title": "French Flash Manufacturing PMI",
@@ -3562,26 +3454,6 @@
    "url": "https://www.forexfactory.com/calendar"
   },
   {
-   "kind": "bea",
-   "country": "USD",
-   "impact": "High",
-   "title": "GDP 终值（2026Q3）",
-   "title_en": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
-   "time": "2026-12-23T21:30+08:00",
-   "date": "2026-12-23",
-   "url": "https://www.bea.gov/news/schedule"
-  },
-  {
-   "kind": "bea",
-   "country": "USD",
-   "impact": "High",
-   "title": "个人收支（含 PCE 物价指数）（2026 年 11 月）",
-   "title_en": "Personal Income and Outlays, November 2026",
-   "time": "2026-12-23T21:30+08:00",
-   "date": "2026-12-23",
-   "url": "https://www.bea.gov/news/schedule"
-  },
-  {
    "kind": "week",
    "country": "CAD",
    "impact": "High",
@@ -3628,6 +3500,26 @@
    "forecast": "1.9%",
    "previous": "1.9%",
    "url": "https://www.forexfactory.com/calendar"
+  },
+  {
+   "kind": "bea",
+   "country": "USD",
+   "impact": "High",
+   "title": "GDP 终值（2026Q3）",
+   "title_en": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+   "time": "2026-12-23T21:30+08:00",
+   "date": "2026-12-23",
+   "url": "https://www.bea.gov/news/schedule"
+  },
+  {
+   "kind": "bea",
+   "country": "USD",
+   "impact": "High",
+   "title": "个人收支（含 PCE 物价指数）（2026 年 11 月）",
+   "title_en": "Personal Income and Outlays, November 2026",
+   "time": "2026-12-23T21:30+08:00",
+   "date": "2026-12-23",
+   "url": "https://www.bea.gov/news/schedule"
   },
   {
    "kind": "week",
