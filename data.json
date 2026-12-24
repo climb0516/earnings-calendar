@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-23T11:08:55+08:00",
- "today_et": "2026-12-22",
+ "updated": "2026-12-24T11:01:50+08:00",
+ "today_et": "2026-12-23",
  "watchlist": {
   "AAPL": "Mag 7",
   "MSFT": "Mag 7",
@@ -39,15 +39,15 @@
    "ok": true,
    "error": "",
    "count": 57,
-   "updated": "2026-12-23T11:08:55+08:00"
+   "updated": "2026-12-24T11:01:50+08:00"
   },
   {
    "id": "bea",
    "name": "BEA 发布日",
    "ok": true,
    "error": "",
-   "count": 2,
-   "updated": "2026-12-23T11:08:55+08:00"
+   "count": 0,
+   "updated": "2026-12-24T11:01:50+08:00"
   },
   {
    "id": "week",
@@ -55,7 +55,7 @@
    "ok": true,
    "error": "",
    "count": 7,
-   "updated": "2026-12-23T11:08:55+08:00"
+   "updated": "2026-12-24T11:01:50+08:00"
   }
  ],
  "earnings": [
@@ -3500,26 +3500,6 @@
    "forecast": "1.9%",
    "previous": "1.9%",
    "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "bea",
-   "country": "USD",
-   "impact": "High",
-   "title": "GDP 终值（2026Q3）",
-   "title_en": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
-   "time": "2026-12-23T21:30+08:00",
-   "date": "2026-12-23",
-   "url": "https://www.bea.gov/news/schedule"
-  },
-  {
-   "kind": "bea",
-   "country": "USD",
-   "impact": "High",
-   "title": "个人收支（含 PCE 物价指数）（2026 年 11 月）",
-   "title_en": "Personal Income and Outlays, November 2026",
-   "time": "2026-12-23T21:30+08:00",
-   "date": "2026-12-23",
-   "url": "https://www.bea.gov/news/schedule"
   },
   {
    "kind": "week",
