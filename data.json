@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-24T11:01:50+08:00",
- "today_et": "2026-12-23",
+ "updated": "2026-12-25T10:55:07+08:00",
+ "today_et": "2026-12-24",
  "watchlist": {
   "AAPL": "Mag 7",
   "MSFT": "Mag 7",
@@ -39,7 +39,7 @@
    "ok": true,
    "error": "",
    "count": 57,
-   "updated": "2026-12-24T11:01:50+08:00"
+   "updated": "2026-12-25T10:55:07+08:00"
   },
   {
    "id": "bea",
@@ -47,7 +47,7 @@
    "ok": true,
    "error": "",
    "count": 0,
-   "updated": "2026-12-24T11:01:50+08:00"
+   "updated": "2026-12-25T10:55:07+08:00"
   },
   {
    "id": "week",
@@ -55,142 +55,10 @@
    "ok": true,
    "error": "",
    "count": 7,
-   "updated": "2026-12-24T11:01:50+08:00"
+   "updated": "2026-12-25T10:55:07+08:00"
   }
  ],
  "earnings": [
-  {
-   "date": "2026-11-23",
-   "symbol": "HPE",
-   "name": "Hewlett Packard Enterprise Company",
-   "time": "amc",
-   "mcap": 60386374000.0,
-   "eps_fc": "$1.18",
-   "eps_ly": "$0.54",
-   "ests": "7",
-   "fq": "Oct/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-23",
-   "symbol": "A",
-   "name": "Agilent Technologies, Inc.",
-   "time": "amc",
-   "mcap": 49433403000.0,
-   "eps_fc": "$1.72",
-   "eps_ly": "$1.59",
-   "ests": "7",
-   "fq": "Oct/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-23",
-   "symbol": "TCOM",
-   "name": "Trip.com Group Limited",
-   "time": "tbd",
-   "mcap": 26611343400.0,
-   "eps_fc": "$1.07",
-   "eps_ly": "$3.76",
-   "ests": "2",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-23",
-   "symbol": "ZM",
-   "name": "Zoom Communications, Inc.",
-   "time": "amc",
-   "mcap": 24457310200.0,
-   "eps_fc": "$1",
-   "eps_ly": "$0.89",
-   "ests": "8",
-   "fq": "Oct/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-23",
-   "symbol": "SYM",
-   "name": "Symbotic Inc.",
-   "time": "amc",
-   "mcap": 20055224300.0,
-   "eps_fc": "$0.08",
-   "eps_ly": "($0.03)",
-   "ests": "5",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-23",
-   "symbol": "J",
-   "name": "Jacobs Solutions Inc.",
-   "time": "amc",
-   "mcap": 18091829200.0,
-   "eps_fc": "$2.11",
-   "eps_ly": "$1.75",
-   "ests": "3",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-23",
-   "symbol": "SMTC",
-   "name": "Semtech Corporation",
-   "time": "amc",
-   "mcap": 9501482000.0,
-   "eps_fc": "$0.92",
-   "eps_ly": "$0.29",
-   "ests": "8",
-   "fq": "Oct/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-23",
-   "symbol": "AMTM",
-   "name": "Amentum Holdings, Inc.",
-   "time": "amc",
-   "mcap": 5139524600.0,
-   "eps_fc": "$0.63",
-   "eps_ly": "$0.60",
-   "ests": "3",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-23",
-   "symbol": "CENT",
-   "name": "Central Garden & Pet Company",
-   "time": "amc",
-   "mcap": 2855474430.0,
-   "eps_fc": "($0.06)",
-   "eps_ly": "($0.09)",
-   "ests": "3",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-23",
-   "symbol": "CENTA",
-   "name": "Central Garden & Pet Company",
-   "time": "amc",
-   "mcap": 2855474430.0,
-   "eps_fc": "($0.06)",
-   "eps_ly": "($0.09)",
-   "ests": "3",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
-  {
-   "date": "2026-11-23",
-   "symbol": "DAC",
-   "name": "Danaos Corporation",
-   "time": "amc",
-   "mcap": 2641142270.0,
-   "eps_fc": "",
-   "eps_ly": "$6.75",
-   "ests": "N/A",
-   "fq": "Sep/2026",
-   "watch": ""
-  },
   {
    "date": "2026-11-24",
    "symbol": "DELL",
@@ -2199,78 +2067,6 @@
  "macro": [
   {
    "kind": "week",
-   "country": "EUR",
-   "impact": "Medium",
-   "title": "French Flash Manufacturing PMI",
-   "title_en": "French Flash Manufacturing PMI",
-   "time": "2026-11-23T16:15+08:00",
-   "date": "2026-11-23",
-   "forecast": "49.8",
-   "previous": "49.3",
-   "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "week",
-   "country": "EUR",
-   "impact": "Medium",
-   "title": "French Flash Services PMI",
-   "title_en": "French Flash Services PMI",
-   "time": "2026-11-23T16:15+08:00",
-   "date": "2026-11-23",
-   "forecast": "47.4",
-   "previous": "48.4",
-   "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "week",
-   "country": "EUR",
-   "impact": "Medium",
-   "title": "German Flash Manufacturing PMI",
-   "title_en": "German Flash Manufacturing PMI",
-   "time": "2026-11-23T16:30+08:00",
-   "date": "2026-11-23",
-   "forecast": "54.1",
-   "previous": "54.2",
-   "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "week",
-   "country": "EUR",
-   "impact": "Medium",
-   "title": "German Flash Services PMI",
-   "title_en": "German Flash Services PMI",
-   "time": "2026-11-23T16:30+08:00",
-   "date": "2026-11-23",
-   "forecast": "52.4",
-   "previous": "51.7",
-   "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "week",
-   "country": "USD",
-   "impact": "Medium",
-   "title": "制造业 PMI 初值",
-   "title_en": "Flash Manufacturing PMI",
-   "time": "2026-11-23T22:45+08:00",
-   "date": "2026-11-23",
-   "forecast": "54.5",
-   "previous": "56.0",
-   "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "week",
-   "country": "USD",
-   "impact": "Medium",
-   "title": "服务业 PMI 初值",
-   "title_en": "Flash Services PMI",
-   "time": "2026-11-23T22:45+08:00",
-   "date": "2026-11-23",
-   "forecast": "55.6",
-   "previous": "57.9",
-   "url": "https://www.forexfactory.com/calendar"
-  },
-  {
-   "kind": "week",
    "country": "USD",
    "impact": "Medium",
    "title": "谘商会消费者信心",
@@ -3507,7 +3303,7 @@
    "impact": "High",
    "title": "BOJ Gov Ueda Speaks",
    "title_en": "BOJ Gov Ueda Speaks",
-   "time": "2026-12-24T09:05+08:00",
+   "time": "2026-12-24T11:44+08:00",
    "date": "2026-12-23",
    "forecast": "",
    "previous": "",
