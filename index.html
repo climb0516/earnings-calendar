@@ -128,6 +128,8 @@
     .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
     .muted { color: var(--text-3); }
     .warn { color: #f59e0b; }
+    .stale { margin-bottom: 14px; padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.6; color: var(--text); background: color-mix(in srgb, #f59e0b 14%, transparent); border: 1px solid color-mix(in srgb, #f59e0b 45%, transparent); }
+    .stale:empty { display: none; }
     .empty { text-align: center; padding: 60px 0; color: var(--text-3); }
     .loading { padding: 80px 0; text-align: center; color: var(--text-3); }
     .note { font-size: 12px; color: var(--text-3); margin-top: 12px; }
@@ -419,6 +421,7 @@
           <button class="tab" data-view="macro">宏观日历</button>
         </div>
       </div>
+      <div class="stale" id="stale"></div>
       <div id="content"><div class="loading">正在加载…</div></div>
     </main>
 
@@ -733,6 +736,15 @@ const macroFiltered = () => state.data.macro.filter(e => (state.country === 'all
 const symTag = r => `<span class="sym ${r.watch ? 'w' : ''}" title="${esc(r.name)}" data-kit-item="co/${encodeURIComponent(r.symbol)}">${esc(r.symbol)}</span>`;
 const tmTag = t => `<span class="tm ${t}">${TIME_NAME[t] || t}</span>`;
 
+// ── 来源异常：抓取失败、返回 0 条，或超过 2 天没更新，都算停更；页面写明停在哪天，不显示成「没有事件」 ──
+const SRC_LABEL = { earnings: '财报', fomc: 'FOMC 日程', bea: 'BEA 宏观日程', week: '本周宏观事件' };
+const srcDay = s => s.updated ? bj(s.updated).date : '';
+const srcBad = id => { const s = state.data.sources.find(x => x.id === id); return s && (!s.ok || Date.now() - new Date(s.updated) > 2 * DAY) ? s : null; };
+const staleText = id => { const s = srcBad(id); return s ? (srcDay(s) ? `${SRC_LABEL[id]}数据停在 ${srcDay(s)}` : `${SRC_LABEL[id]}数据暂时抓不到`) : ''; };
+const staleOf = ids => ids.map(staleText).filter(Boolean).join('，');
+const MACRO_SRC = ['fomc', 'bea', 'week'];
+const weekThrough = () => state.data.sources.find(s => s.id === 'week')?.through || '9999';   // 周历覆盖到哪天（美东）
+
 // ── 左侧导航 ──
 function renderNav() {
   const all = state.data.earnings.filter(r => dayDiff(r.date) >= 0);
@@ -754,13 +766,13 @@ function renderWeek() {
   const earn = earnFiltered();
   const nextHigh = nextEvent(macro.filter(e => e.impact === 'High'));
   const nextFomc = nextEvent(state.data.macro.filter(e => e.kind === 'fomc'));
-  const nextWatch = earn.find(r => r.watch && dayDiff(r.date) >= 0);
+  const nextWatch = earn.find(r => r.watch && dayDiff(r.date) >= 0) || earn.find(r => dayDiff(r.date) >= 0);   // 两周内没有关注公司时，显示最近一家
   const card = (lbl, ttl, cd, sub, key) => `<div class="card count-card" data-kit-item="${key}"><div class="lbl">${lbl}</div><div class="ttl">${ttl}</div>
       <div class="big">${cd.n}<span>${cd.u}</span></div><div class="sub">${sub}</div></div>`;
   const hero = [
     nextHigh && card('下一个高影响事件', esc(nextHigh.title), countdown(nextHigh.time), `北京时间 ${bj(nextHigh.time).date} ${bj(nextHigh.time).time} · ${esc(COUNTRY_ZH[nextHigh.country])}`, 'ev/' + nextHigh.id),
     nextFomc && nextFomc !== nextHigh && card('下次 FOMC 利率决议', esc(nextFomc.title), countdown(nextFomc.time), `北京时间 ${bj(nextFomc.time).date} ${bj(nextFomc.time).time}`, 'ev/' + nextFomc.id),
-    nextWatch && card('下一家关注公司财报', `${esc(nextWatch.symbol)} · ${esc(nextWatch.name)}`,
+    nextWatch && card(nextWatch.watch ? '下一家关注公司财报' : '下一家财报', `${esc(nextWatch.symbol)} · ${esc(nextWatch.name)}`,
       { n: Math.max(dayDiff(nextWatch.date), 0) || '今天', u: dayDiff(nextWatch.date) > 0 ? '天' : '' },
       `美东 ${md(nextWatch.date)} ${wd(nextWatch.date)} · ${TIME_NAME[nextWatch.time]}`, 'co/' + encodeURIComponent(nextWatch.symbol)),
   ].filter(Boolean).join('');
@@ -769,6 +781,7 @@ function renderWeek() {
   const grid = days.map(d => {
     const evs = macro.filter(e => e.date === d);
     const ers = earn.filter(r => r.date === d);
+    const hidden = state.q ? 0 : state.data.earnings.filter(r => r.date === d).length - ers.length;   // 被市值门槛筛掉的
     const line = t => {
       const rows = ers.filter(r => r.time === t || (t === 'tbd' && !['bmo', 'amc'].includes(r.time)));
       if (!rows.length) return '';
@@ -779,7 +792,7 @@ function renderWeek() {
       <div class="day-head"><b>${md(d)}</b><small>${wd(d)}</small>${d === today ? '<span class="pill">今天</span>' : ''}${ers.length ? `<a class="kit-morelink" href="#/list/day/${d}">${ers.length} 家 →</a>` : ''}</div>
       ${evs.map(e => `<div class="ev" data-kit-item="ev/${e.id}"><i class="imp ${e.impact}"></i><span class="t">${bj(e.time).time}</span><span class="n">${esc(e.title)}</span></div>`).join('')}
       ${line('bmo')}${line('amc')}${line('tbd')}
-      ${!evs.length && !ers.length ? '<div class="day-empty">没有符合条件的事件</div>' : ''}
+      ${!evs.length && !ers.length ? `<div class="day-empty">${staleOf(['earnings', ...MACRO_SRC]) || (hidden ? `另有 ${hidden} 家未达所选市值门槛` : d > weekThrough() ? '宏观周历尚未发布' : '没有符合条件的事件')}</div>` : ''}
     </div>`;
   }).join('');
   return `${hero ? `<div class="hero">${hero}</div>` : ''}
@@ -790,7 +803,7 @@ function renderWeek() {
 // ── 视图：财报日历 ──
 function renderEarnings() {
   const list = earnFiltered().filter(r => state.showPast || dayDiff(r.date) >= 0);
-  if (!list.length) return '<div class="empty">没有符合条件的财报</div>';
+  if (!list.length) return `<div class="empty">${staleOf(['earnings']) || '没有符合条件的财报'}</div>`;
   const days = {};
   list.forEach(r => (days[r.date] ||= []).push(r));
   const pastN = earnFiltered().filter(r => dayDiff(r.date) < 0).length;
@@ -810,7 +823,7 @@ function renderEarnings() {
 // ── 视图：宏观日历 ──
 function renderMacro() {
   const list = macroFiltered().filter(e => state.showPast || dayDiff(e.date) >= -1);
-  if (!list.length) return '<div class="empty">没有符合条件的事件</div>';
+  if (!list.length) return `<div class="empty">${staleOf(MACRO_SRC) || '没有符合条件的事件'}</div>`;
   const months = {};
   list.forEach(e => (months[e.date.slice(0, 7)] ||= []).push(e));
   const pastN = macroFiltered().filter(e => dayDiff(e.date) < -1).length;
@@ -845,15 +858,15 @@ const logo = r => `<span class="co-logo">${esc((r.symbol || '?')[0])}<img src="$
 
 // 财报表格（财报日历与当天列表页共用）；手机端隐藏 .c-opt 列，公司名挪到代码下面
 function erTable(rows) {
-  return `<thead><tr><th>代码</th><th class="c-opt">公司</th><th>时间</th><th class="num">市值</th><th class="num">EPS 预期</th><th class="num c-opt">去年同期 EPS</th><th class="num c-opt">分析师数</th><th class="c-opt">财季</th></tr></thead>
+  const has = k => rows.some(r => r[k] && r[k] !== 'N/A'), ly = has('eps_ly'), ests = has('ests');   // 来源不提供的列整列隐藏
+  return `<thead><tr><th>代码</th><th class="c-opt">公司</th><th>时间</th><th class="num">市值</th><th class="num">EPS 预期</th>${ly ? '<th class="num c-opt">去年同期 EPS</th>' : ''}${ests ? '<th class="num c-opt">分析师数</th>' : ''}<th class="c-opt">财季</th></tr></thead>
     <tbody>${rows.map(r => `<tr class="${r.watch ? 'w' : ''}" data-kit-item="co/${encodeURIComponent(r.symbol)}">
       <td>${symTag(r)} ${r.watch ? `<span class="tag">${esc(r.watch)}</span>` : ''}<small class="nm-m">${esc(r.name)}</small></td>
       <td class="nm c-opt" title="${esc(r.name)}">${esc(r.name)}</td>
       <td>${tmTag(r.time)}</td>
       <td class="num">${fmtCap(r.mcap)}</td>
       <td class="num">${esc(r.eps_fc || '—')}</td>
-      <td class="num c-opt">${esc(r.eps_ly || '—')}</td>
-      <td class="num c-opt">${esc(r.ests || '—')}</td>
+      ${ly ? `<td class="num c-opt">${esc(r.eps_ly || '—')}</td>` : ''}${ests ? `<td class="num c-opt">${esc(r.ests || '—')}</td>` : ''}
       <td class="muted c-opt">${esc(r.fq)}</td>
     </tr>`).join('')}</tbody>`;
 }
@@ -928,10 +941,10 @@ KIT.list('day', (d, q, box) => {
   const near = dates.slice(Math.max(0, i - 3), i + 7);
   box.innerHTML = KIT.shell({ title: `${md(d)} ${wd(d)} 财报`, note: `${relDay(d)} · 共 ${all.length} 家 · 美东日期`,
     chips: [['all', '全部'], ['bmo', '盘前'], ['amc', '盘后'], ['tbd', '时间未定']].map(([k, n]) => ({ text: n, href: dayHref(d, q, { time: k }), on: k === time, count: inCap.filter(r => k === 'all' || r.time === k).length })),
-    sort: Object.entries(LSORTS).map(([k, v]) => [k, v[0]]), sortVal: sort,
+    sort: Object.entries(LSORTS).filter(([k]) => k !== 'ests' || k === sort || all.some(r => r.ests && r.ests !== 'N/A')).map(([k, v]) => [k, v[0]]), sortVal: sort,
     body: `<div class="lp-days">${near.map(x => `<a class="${x === d ? 'on' : ''}" href="${dayHref(x, q, {})}">${md(x)} ${wd(x)}<small>${state.data.earnings.filter(r => r.date === x).length}</small></a>`).join('')}</div>
       <div class="kit-chips" style="margin-bottom:12px">${LCAPS.map(([k, n]) => `<a class="${k === cap ? 'on' : ''}" href="${dayHref(d, q, { cap: k })}">${n}<small>${all.filter(r => k === 'all' || (k === 'watch' ? !!r.watch : !!r.watch || (r.mcap || 0) >= +k)).length}</small></a>`).join('')}</div>
-      ${list.length ? `<section class="card"><div class="table-wrap"><table>${erTable(list.slice(0, listN))}</table></div></section>` : '<div class="card empty">这一天没有符合条件的财报</div>'}`,
+      ${list.length ? `<section class="card"><div class="table-wrap"><table>${erTable(list.slice(0, listN))}</table></div></section>` : `<div class="card empty">${staleOf(['earnings']) || '这一天没有符合条件的财报'}</div>`}`,
     more: list.length > listN ? `加载更多（${listN} / ${list.length}）` : '' });
 });
 document.addEventListener('click', e => { if (e.target.closest('[data-kit-more]')) { listN += LPAGE; render(); } });
@@ -947,17 +960,17 @@ function renderWidgets() {
   const watch = state.data.earnings.filter(r => r.watch && dayDiff(r.date) >= 0);
   $('#w-watch').innerHTML = watch.map(r => `
     <div class="w-row" data-kit-item="co/${encodeURIComponent(r.symbol)}">${symTag(r)}<span class="nm">${esc(r.name)}</span>${tmTag(r.time)}<small>${md(r.date)} · ${relDay(r.date)}</small></div>`).join('')
-    || '<div class="w-row"><small>未来两周没有关注公司发财报</small></div>';
+    || `<div class="w-row"><small>${staleOf(['earnings']) || '未来两周没有关注公司发财报'}</small></div>`;
   const fomc = state.data.macro.filter(e => e.kind === 'fomc' && new Date(e.time) > Date.now()).slice(0, 4);
   $('#w-fomc').innerHTML = fomc.map(e => {
     const t = bj(e.time), cd = countdown(e.time);
     return `<div class="w-row" data-kit-item="ev/${e.id}"><span class="nm">${t.date} ${t.time}${/点阵图/.test(e.title) ? ' <span class="tag">点阵图</span>' : ''}</span><small>${cd.n} ${cd.u}后</small></div>`;
   }).join('') || '<div class="w-row"><small>暂无</small></div>';
   const { sources } = state.data;
-  $('#w-ok').textContent = `${sources.filter(s => s.ok).length}/${sources.length} 正常`;
+  $('#w-ok').textContent = `${sources.filter(s => !srcBad(s.id)).length}/${sources.length} 正常`;
   $('#w-status').innerHTML = sources.map(s => `
     <div class="status-row" title="${esc(s.error)}">${esc(s.name)}
-      <span class="t">${s.ok ? `<span class="ok">●</span> ${s.count} 条` : `<span class="${s.updated ? 'warn' : 'bad'}">●</span> ${s.updated ? '旧数据' : '失败'}`}</span></div>`).join('');
+      <span class="t">${!srcBad(s.id) ? `<span class="ok">●</span> ${s.count} 条` : `<span class="${s.updated ? 'warn' : 'bad'}">●</span> ${s.updated ? `停在 ${srcDay(s)}` : '失败'}`}</span></div>`).join('');
 }
 
 // ── 渲染入口 ──
@@ -969,9 +982,11 @@ function render() {
   const isList = KIT.route($('#content'));               // #/list/… 列表页渲染进正文
   $('.main-head').style.display = isList ? 'none' : '';
   if (!isList) $('#content').innerHTML = { week: renderWeek, earnings: renderEarnings, macro: renderMacro }[state.view]();
+  const stale = staleOf(Object.keys(SRC_LABEL));
+  $('#stale').textContent = stale ? `⚠️ ${stale}。来源暂时抓不到，之后的日程可能不全，恢复后会自动补上。` : '';
   const upE = state.data.earnings.filter(r => dayDiff(r.date) >= 0 && dayDiff(r.date) < 7);
   const upM = state.data.macro.filter(e => e.country === 'USD' && dayDiff(e.date) >= 0 && dayDiff(e.date) < 7);
-  $('#subtitle').textContent = `未来 7 天：${upE.length} 家公司发财报（${upE.filter(r => r.watch).length} 家在关注列表）· ${upM.length} 个美国宏观事件`;
+  $('#subtitle').textContent = `未来 7 天：${staleText('earnings') || `${upE.length} 家公司发财报（${upE.filter(r => r.watch).length} 家在关注列表）`} · ${staleOf(MACRO_SRC) || `${upM.length} 个美国宏观事件${weekThrough() < addDays(state.data.today_et, 6) ? `（周历目前只到 ${md(weekThrough())}）` : ''}`}`;
   $('#updated').textContent = `更新于 ${new Date(state.data.updated).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })}`;
 }
 

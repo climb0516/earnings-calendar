@@ -9,7 +9,7 @@
 ## 功能
 
 - **本周概览**：顶部是「下一个高影响事件」「下次 FOMC」「下一家关注公司财报」倒计时；下面是未来 7 天日历，每天列出宏观事件（北京时间）和财报公司（按盘前 / 盘后分组）
-- **财报日历**：未来 14 天按日期分组，显示代码、公司、盘前 / 盘后、市值、EPS 预期、去年同期 EPS、分析师数、财季；关注列表里的公司置顶高亮
+- **财报日历**：未来 14 天按日期分组，显示代码、公司、盘前 / 盘后、市值、EPS 预期、财季（去年同期 EPS、分析师数只有 Nasdaq 提供，没有时整列隐藏）；关注列表里的公司置顶高亮
 - **宏观日历**：FOMC 全年日程（标注带经济预测和点阵图的会议）、BEA 发布日（GDP、PCE、贸易）、ForexFactory 本周事件（带预期值和前值），按月分组，显示倒计时
 - **筛选**：财报按市值门槛（只看关注 / ≥ 1000 亿 / ≥ 100 亿 / ≥ 10 亿美元），宏观按地区（美国 / 全球）；全文搜索（`⌘K` / `Ctrl K`）
 - **右侧挂件**：关注公司财报、接下来几次 FOMC、来源状态
@@ -37,7 +37,7 @@ Mag 7：AAPL MSFT NVDA GOOGL AMZN META TSLA
 ```
 GitHub Actions（触发：每天北京时间 07:00 定时 / 手动 dispatch / push 修改 scraper.py 或 workflow）
   ↓ python scraper.py（Python 3.12，只用标准库，无需安装依赖）
-  ↓ 线程池并发抓取 4 个来源：Nasdaq 财报 API / 美联储 FOMC 页 / BEA 发布日程页 / ForexFactory 周历 JSON
+  ↓ 线程池并发抓取 4 个来源：TradingView 财报（备用 Nasdaq）/ 美联储 FOMC 页 / BEA 发布日程页（备用官方 JSON）/ ForexFactory 周历 JSON
   ↓ 与上一份 data.json 合并（财报按天替换、宏观按 (类型, 日期, 英文标题) 去重，已过去的保留 30 天）
   ↓ 写入 data.json，git commit + push
        ↓
@@ -47,7 +47,7 @@ GitHub Pages（index.html）
   ↓ kit 详情抽屉（#/item/co/<代码>、#/item/ev/<id>）+ 当天财报列表页（#/list/day/<美东日期>）
 ```
 
-- 某个来源本次抓取失败时沿用上一次的数据，`sources[].ok=false`，页面上标注「旧数据」
+- 某个来源本次抓取失败**或返回 0 条**时沿用上一次的数据，`sources[].ok=false`；页面顶部、空白日期和来源状态都写明「数据停在某日」，不显示成「没有事件」。来源超过 2 天没更新也按停更处理
 
 ---
 
@@ -55,10 +55,11 @@ GitHub Pages（index.html）
 
 | 来源 | 方式 | 每次条数 / 范围 | 备注 |
 |---|---|---|---|
-| Nasdaq 财报日历 | 接口 `api.nasdaq.com/api/calendar/earnings?date=YYYY-MM-DD` | 今天（美东）及往后 14 天（共 15 天）中的每个工作日各请求一次（周末跳过），4 线程并发 | 只保留市值 ≥ 10 亿美元或在关注列表里的公司；函数 `nasdaq_day()` / `earnings()` |
+| TradingView 财报（主） | 接口 `POST scanner.tradingview.com/america/scan`（非官方公开接口，无需密钥） | 今天（美东）起 14 天的预告 + 最近 14 天已发布的（补断档、改正日期） | 只取 NYSE / NASDAQ / AMEX，市值 ≥ 10 亿美元或在关注列表里；函数 `tv_earnings()` |
+| Nasdaq 财报（备用） | 接口 `api.nasdaq.com/api/calendar/earnings?date=YYYY-MM-DD` | TradingView 失败时才用；先试一天，通了再抓其余工作日 | 2026-12 中旬起在 GitHub Actions 上读取超时；函数 `nasdaq_day()` / `nasdaq_earnings()` |
 | [美联储官网](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) | 网页解析（正则） | 页面上列出的所有年份 FOMC 会议 | 带 `*` 的会议标为「含经济预测与点阵图」；决议时间固定记为美东 14:00；函数 `fomc()` |
-| [BEA 官网](https://www.bea.gov/news/schedule) | 网页解析（正则匹配表格行） | 页面上的全部发布日，只保留 GDP、个人收支（PCE）、国际贸易 3 类 | 函数 `bea()`；页面无时间时默认美东 08:30 |
-| ForexFactory 周历 | 接口 `nfs.faireconomy.media/ff_calendar_thisweek.json` | 仅本周；只保留影响程度 High / Medium、且国家在 `COUNTRY_ZH` 内（USD CNY EUR GBP JPY CAD AUD NZD CHF All） | 带预期值、前值；函数 `week_events()` |
+| [BEA 官网](https://www.bea.gov/news/schedule) | 网页解析（正则匹配表格行），失败时用官方 [release_dates.json](https://apps.bea.gov/API/signup/release_dates.json) | `/full`（当年全年）+ `/next-year`（下一年）两页，只保留 GDP、个人收支（PCE）、国际贸易 3 类 | 函数 `bea()`；`/news/schedule` 首页只列当年剩余的发布，年底会变空，所以不用它 |
+| ForexFactory 周历 | 接口 `nfs.faireconomy.media/ff_calendar_thisweek.json` | 仅本周；只保留影响程度 High / Medium、且国家在 `COUNTRY_ZH` 内（USD CNY EUR GBP JPY CAD AUD NZD CHF All） | 带预期值、前值；下一周的周日才换出来，`sources[].through` 记录覆盖到哪天，之后的日子页面写「宏观周历尚未发布」；函数 `week_events()` |
 
 **配置位置**：
 - 关注列表：`scraper.py` 的 `WATCHLIST`（代码 → 分组），见上文「关注列表」
@@ -75,20 +76,20 @@ GitHub Pages（index.html）
 
 ## 数据处理规则
 
-- **财报过滤**（`nasdaq_day()`）：`symbol` 在 `WATCHLIST` 里，或 `marketCap` 解析后 ≥ `MIN_MCAP`（10 亿美元）才保留；`money()` 去掉 `$`、逗号等非数字字符，解析失败记为 `None`
-- **盘前 / 盘后识别**（`TIME_MAP`）：`time-pre-market` → `bmo`（盘前），`time-after-hours` → `amc`（盘后），其他 → `tbd`（时间未定）
-- **财报合并**（`main()`）：本次抓到的日期（以及抓取成功时今天起 15 天内的所有日期）整天替换，其余日期沿用上一份；只保留美东日期 ≥ 今天 − 30 天；排序：日期升序、同日按市值降序
+- **财报过滤**（`tv_earnings()` / `nasdaq_day()`）：`symbol` 在 `WATCHLIST` 里，或市值 ≥ `MIN_MCAP`（10 亿美元）才保留；`money()` 去掉 `$`、逗号等非数字字符，解析失败记为 `None`
+- **盘前 / 盘后识别**：TradingView 的 `-1` / `1` / `0` 对应盘前 / 盘后 / 未定；Nasdaq（`TIME_MAP`）`time-pre-market` → `bmo`（盘前），`time-after-hours` → `amc`（盘后），其他 → `tbd`（时间未定）
+- **财报合并**（`merge_earnings()`）：今天及以后按新数据整体替换；已过去的保留旧记录，新数据只补漏，同一公司 10 天内日期不同的按实际发布日改正；只保留美东日期 ≥ 今天 − 30 天；排序：日期升序、同日按市值降序
 - **FOMC 解析**（`fomc()`）：按 `(\d{4}) FOMC Meetings` 切分年份段，正则取 `fomc-meeting__month` / `fomc-meeting__date`；跨月会议（如 `Apr/May 30-1`）取最后一个月、最后一天作为决议日；日期中带 `*` 表示含 SEP（点阵图）
 - **BEA 过滤与命名**（`bea()` / `bea_title()`）：
   - 只认标题含 `GDP`、`Personal Income and Outlays`、`International Trade in Goods and Services` 的行
   - 排除地区 / 行业统计：正则 `\bby (County|State|Industry|Metropolitan)`
-  - 页面不写年份：月份比当前月早 2 个月以上的视为明年
+  - 页面不写年份：从页签「2027 Schedule」读出下一年，`/full` 为其前一年
   - 重要度：标题含 GDP 或 Personal Income → `High`，其他 → `Medium`
   - 标题转中文：`GDP (Advance Estimate), 3rd Quarter 2026` → `GDP 初值（2026Q3）`（Advance/Second/Third → 初值/修正值/终值；月份周期转为「2026 年 9 月」）
 - **ForexFactory 过滤与翻译**（`week_events()`）：`impact` 只保留 High / Medium；`country` 必须在 `COUNTRY_ZH`；美国指标按 `EVENT_ZH` 翻译成中文（如 `Non-Farm Employment Change` → 非农就业人数、`Core PCE Price Index m/m` → 核心 PCE 物价指数月率），非美国或未收录的保留英文
 - **时区**：所有 `date` 统一为美东日期（与美股交易日一致，用于分组）；`time` 存北京时间 ISO（`et_iso()` 把美东时间转 +08:00）
 - **宏观去重与改期处理**（`main()`）：按 `(kind, date, title_en)` 作 key，新数据覆盖旧数据；FOMC、BEA 抓取成功时，先删掉该类型中今天及以后的旧事件再写入（避免改期后残留旧日期），已过去的保留；ForexFactory 周历只增不删，靠每周累积留存历史；最终只保留 ≥ 今天 − 30 天，按 `time` 排序
-- **失败兜底**（`run()` / `source()`）：单个来源异常时记录错误（截断 200 字），`count` 和 `updated` 沿用上次成功值
+- **失败兜底**（`run()` / `source()`）：返回 0 条，或财报 / BEA 没有任何未来日程，都算异常；单个来源异常时记录错误（截断 200 字），`count` 和 `updated` 沿用上次成功值
 
 ---
 
@@ -110,10 +111,10 @@ GitHub Pages（index.html）
 `sources` 单条：
 
 ```
-{ "id": "nasdaq", "name": "Nasdaq 财报日历", "ok": true, "error": "", "count": 1458, "updated": "2026-10-22T09:19:41+08:00" }
+{ "id": "earnings", "name": "财报日历（TradingView）", "ok": true, "error": "", "count": 1458, "updated": "2026-10-22T09:19:41+08:00" }
 ```
 
-id 取值：`nasdaq` / `fomc` / `bea` / `week`。
+id 取值：`earnings`（名称括号里是本次实际用的来源）/ `fomc` / `bea` / `week`。
 
 `earnings` 单条：
 
